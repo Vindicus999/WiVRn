@@ -1,7 +1,7 @@
 name: Sync Fork with Upstream
 
 env:
-  UPSTREAM_URL: "https://github.com/wivrn/wivrn.git"
+  UPSTREAM_URL: "https://github.com/wivrn/wivrn-apk.git"
   WORKFLOW_TOKEN: ${{ secrets.DOWNSTREAM_GITHUB_TOKEN }}
   UPSTREAM_BRANCH: "master"
 
