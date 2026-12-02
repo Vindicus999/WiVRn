@@ -20,6 +20,11 @@ jobs:
           fetch-depth: 0
           token: ${{ env.WORKFLOW_TOKEN }}
 
+      - name: Fetch all
+        run: |
+          git fetch origin
+          git fetch upstream
+
       - name: Add upstream
         run: |
           git remote add upstream ${{ env.UPSTREAM_URL }}
