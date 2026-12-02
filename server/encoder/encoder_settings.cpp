@@ -244,7 +244,7 @@ public:
 		{
 			for (auto codec: codecs)
 			{
-				if (codec == video_codec::av1 and (config.name.empty() or codecs.size() > 1))
+				if (codec == video_codec::av1 and config.name.empty())
 					continue;
 
 				if (has_vk(codec))

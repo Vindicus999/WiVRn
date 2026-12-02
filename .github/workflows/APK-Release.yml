@@ -15,7 +15,8 @@ jobs:
 
     strategy:
       matrix:
-        buildtype: ['Release', 'Debug', 'DebugWithValidationLayer']
+        #buildtype: ['Release', 'Debug', 'DebugWithValidationLayer']
+        buildtype: ['Release']
 
     steps:
     - uses: actions/checkout@v6
@@ -117,10 +118,10 @@ jobs:
         pattern: 'symbols-*'
         merge-multiple: false
 
-    - name: Zip APK debug artifacts
-      run: |
-        cd symbols
-        zip -r ../debug-symbols.zip .
+#    - name: Zip APK debug artifacts
+#      run: |
+#        cd symbols
+#        zip -r ../debug-symbols.zip .
 
     - name: APK Release
       uses: softprops/action-gh-release@v3
@@ -133,4 +134,4 @@ jobs:
         fail_on_unmatched_files: true
         files: |
           apk/*.apk
-          debug-symbols.zip
+#          debug-symbols.zip
