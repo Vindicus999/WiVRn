@@ -15,9 +15,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
-          upstream_repo: vindicus999/wivrn
           fetch-depth: 0
           token: ${{ env.WORKFLOW_TOKEN }}
 
