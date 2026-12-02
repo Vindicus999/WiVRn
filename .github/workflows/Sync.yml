@@ -8,7 +8,7 @@ env:
 on:
   workflow_dispatch:
   schedule:
-    - cron: '* 2 * * *'
+    - cron: '0 5 * * *'
 
 jobs:
   build:
