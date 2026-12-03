@@ -42,5 +42,5 @@ jobs:
 
       - name: Push apk build
         run: |
-          git push --force-with-lease origin apk-build
+          git push --force origin apk-build
 
