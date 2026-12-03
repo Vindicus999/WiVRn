@@ -547,7 +547,6 @@ void scenes::stream::on_focused()
 	                  std::move(vps),
 	                  image_cache);
 
-	// match the lobby's seasonal wordmark logo
 	wivrn_logo = imgui_ctx->load_texture("assets://wivrn.ktx2");
 
 	menu_chord.a = get_action("menu_toggle_1").first;
