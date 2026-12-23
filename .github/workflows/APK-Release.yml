@@ -2,7 +2,7 @@ name: Release APK Only
 
 on:
   push:
-    branches: [ "master" ]
+    branches: [ "apk-build" ]
 
 env:
   BUILD_TYPE: RelWithDebInfo
@@ -15,13 +15,14 @@ jobs:
 
     strategy:
       matrix:
-        buildtype: ['Release', 'Debug', 'DebugWithValidationLayer']
+        #buildtype: ['Release', 'Debug', 'DebugWithValidationLayer']
+        buildtype: ['Release']
 
     steps:
     - uses: actions/checkout@v6
       with:
         # Checkout from upstream instead of WiVRn-APK to ensure the GIT_DESC variable is set correctly
-        repository: 'WiVRn/WiVRn'
+        repository: 'Vindicus999/WiVRn'
         ref: ${{ github.sha }}
         fetch-depth: 0
 
@@ -102,13 +103,13 @@ jobs:
         pattern: 'apk-*'
         merge-multiple: true
 
-    - name: Rename APK artifacts
-      run: |
-        cd apk
-        for f in *.apk; do
-          BASENAME=`echo ${f}|awk -F '-APK-' '{print $2}'`
-          mv "${f}" "org.meumeu.wivrn-${BASENAME}"
-        done
+    # - name: Rename APK artifacts
+    #   run: |
+    #     cd apk
+    #     for f in *.apk; do
+    #       BASENAME=`echo ${f}|awk -F '-APK-' '{print $2}'`
+    #       mv "${f}" "org.meumeu.wivrn-${BASENAME}"
+    #     done
 
     - name: Download APK debug artifacts
       uses: actions/download-artifact@v8
@@ -117,10 +118,10 @@ jobs:
         pattern: 'symbols-*'
         merge-multiple: false
 
-    - name: Zip APK debug artifacts
-      run: |
-        cd symbols
-        zip -r ../debug-symbols.zip .
+#    - name: Zip APK debug artifacts
+#      run: |
+#        cd symbols
+#        zip -r ../debug-symbols.zip .
 
     - name: APK Release
       uses: softprops/action-gh-release@v3
@@ -133,4 +134,4 @@ jobs:
         fail_on_unmatched_files: true
         files: |
           apk/*.apk
-          debug-symbols.zip
+#          debug-symbols.zip
