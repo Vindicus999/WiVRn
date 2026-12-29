@@ -1,0 +1,48 @@
+name: Sync Solarxr Fork with upstream
+
+env:
+  UPSTREAM_URL: "https://github.com/wivrn/wivrn.git"
+  WORKFLOW_TOKEN: ${{ secrets.DOWNSTREAM_GITHUB_TOKEN }}
+  UPSTREAM_BRANCH: "sapphire/solarxr-rewrite"
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 5 * * *'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          token: ${{ env.WORKFLOW_TOKEN }}
+
+      - name: Add upstream
+        run: |
+          git remote add upstream ${{ env.UPSTREAM_URL }}
+
+      - name: Fetch all
+        run: |
+          git fetch origin
+          git fetch upstream
+
+      - name: Update sync branch
+        run: |
+          git config --global user.email "sneed@feedandse.edu"
+          git config --global user.name "Sneed Chuckinson"
+          git checkout solarxr-rewrite
+          git reset --hard upstream/sapphire/solarxr-rewrite
+
+      - name: Apply master changes
+        run: |
+          git merge upstream/master --no-edit
+
+      - name: Push apk build
+        run: |
+          git push --force origin solarxr-rewrite
+
